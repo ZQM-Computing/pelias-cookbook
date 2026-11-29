@@ -15,7 +15,7 @@ A **Pelias cookbook** — open geocoding from OpenStreetMap and open data. Not y
 
 ## Repository role and status
 
-**Status:** Active, public — seeding. Pattern passes land in follow-up work from fleet-verified setups; the tables below list what is planned, not what is already written.
+**Status:** Active, public — first pattern pass landed. The offline pattern below is runnable; live-tool passes remain planned.
 
 **What this repository is:** Pelias patterns — see the table below.
 
@@ -29,34 +29,41 @@ Developers who run their own geocoder instead of a hosted API.
 
 ## Prerequisites
 
+None of the items below are required for the offline pattern; they apply to live-tool passes.
+
 - Pelias via Docker Compose
 - An OSM extract and open-data imports for your region
 - Elasticsearch for the index pass
 
-## Patterns (planned)
+## Patterns
 
-**Nothing below exists yet.**
+One offline pattern is runnable now. It uses bundled fixture data; no credentials, network calls, or upstream binaries are required.
 
-| # | Example | What it will demonstrate |
-|---|---------|--------------------------|
-| 01 | `01-compose-deploy` | Deploying Pelias services with Compose |
-| 02 | `02-import` | Importing OSM and open data into the index |
-| 03 | `03-search-api` | Search, autocomplete, and reverse-geocoding queries |
-| 04 | `04-pip-service` | Point-in-polygon lookups with the pip service |
+| # | Example | What it demonstrates | Status |
+|---|---------|----------------------|--------|
+| 01 | `examples/pattern.py` | Flatten the top Pelias geocoder feature into a coordinate record. | Runnable offline with bundled fixture |
+| 02+ | planned live-tool passes | Documented in the original roadmap notes | Not written |
 
 ## Repository layout
 
 ```text
 pelias-cookbook/
-├── examples/          # pattern passes, landing in follow-up work
+├── examples/          # runnable offline pattern
+├── tests/             # stdlib unittest checks
 ├── README.md
 └── LICENSE
 ```
 
-## Roadmap
+## Verification
 
-- First pattern pass: the first two table rows
-- Second pass: the remaining rows, from fleet-verified setups
+Run from the repository root:
+
+```bash
+python examples/pattern.py
+python -m unittest discover -s tests
+```
+
+The pattern contains original MIT code only; the upstream tool keeps its own license and is not bundled here.
 
 ## Contributing
 
