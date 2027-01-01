@@ -32,6 +32,8 @@ Developers who run their own geocoder instead of a hosted API.
 
 See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
 
+For import sequencing, query shaping, and quality checks, see [docs/geocoding-operations.md](docs/geocoding-operations.md).
+
 ## Prerequisites
 
 None of the items below are required for the offline pattern; they apply to live-tool passes.
